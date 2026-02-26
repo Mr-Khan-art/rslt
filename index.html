@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jagannath University - Official Result Portal</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+.container{
+width:100%;
+max-width:500px;
+background:white;
+padding:40px 30px;
+border-radius:12px;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+text-align:center;
+position:relative;
+}
+
+h1{
+font-size:22px;
+color:#1e3c72;
+margin-bottom:5px;
+}
+
+h2{
+font-size:16px;
+margin-bottom:25px;
+color:#555;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#1e3c72;
+color:white;
+border:none;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#16325c;
+}
+
+.loading{
+display:none;
+margin-top:15px;
+color:#1e3c72;
+font-weight:bold;
+}
+
+.notice{
+margin-top:20px;
+padding:18px;
+background:#fff3cd;
+border-left:6px solid #ff9800;
+border-radius:8px;
+text-align:left;
+display:none;
+line-height:1.6;
+}
+
+.error{
+margin-top:15px;
+color:red;
+display:none;
+font-weight:bold;
+}
+
+@media(max-width:480px){
+.container{
+padding:30px 20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Jagannath University</h1>
+<h2>Official Academic Result Portal</h2>
+
+<input type="text" id="studentId" placeholder="Enter Student ID (e.g. B240101001)">
+<button onclick="checkResult()">Search Result</button>
+
+<div class="loading" id="loadingText">Checking Result...</div>
+
+<div class="notice" id="noticeBox">
+<b>📢 জরুরি বিজ্ঞপ্তি</b><br><br>
+
+রেজাল্ট প্রস্তুতকারীর বর্তমানে রোজায় ধরেছে এবং  
+মার্কশিটে <b>“CGPA”</b> এর জায়গায় <b>“চিকেন চপ”</b> লিখে ফেলেছেন।  
+
+উক্ত প্রযুক্তিগত ও ক্ষুধাজনিত সমস্যার কারণে  
+সিস্টেম সাময়িকভাবে বন্ধ রাখা হয়েছে।  
+
+<br><br>
+📅 <b>সম্ভাব্য রেজাল্ট প্রকাশ:</b> ০২-০৫-২০৩০  
+<br>
+<i>(তারিখ পরিবর্তনযোগ্য — চাঁদ দেখার উপর নির্ভরশীল)</i>
+</div>
+
+<p class="error" id="errorMsg">Invalid Student ID</p>
+
+</div>
+
+<script>
+
+// Create 85 valid IDs
+let validIds = [];
+
+for(let i=1; i<=85; i++){
+    let num = i.toString().padStart(3,'0');
+    validIds.push("B240101" + num);
+}
+
+function checkResult(){
+    let id = document.getElementById("studentId").value.trim();
+    let notice = document.getElementById("noticeBox");
+    let error = document.getElementById("errorMsg");
+    let loading = document.getElementById("loadingText");
+
+    notice.style.display="none";
+    error.style.display="none";
+    loading.style.display="block";
+
+    setTimeout(function(){
+
+        loading.style.display="none";
+
+        if(validIds.includes(id)){
+            notice.style.display="block";
+        } else {
+            error.style.display="block";
+        }
+
+    }, 1500); // 1.5 second loading effect
+}
+
+</script>
+
+</body>
+</html>
